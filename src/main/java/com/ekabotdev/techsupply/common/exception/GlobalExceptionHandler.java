@@ -1,0 +1,203 @@
+package com.ekabotdev.techsupply.common.exception;
+
+import com.ekabotdev.techsupply.category.exception.CategoryAlreadyExistsException;
+import com.ekabotdev.techsupply.category.exception.CategoryIsNotActiveException;
+import com.ekabotdev.techsupply.category.exception.CategoryNotFoundException;
+import com.ekabotdev.techsupply.inventory.exception.InventoryNotFoundException;
+import com.ekabotdev.techsupply.product.exception.ProductNotFoundException;
+import com.ekabotdev.techsupply.product.exception.SkuAlreadyExistsException;
+import com.ekabotdev.techsupply.productprice.exception.InvalidProductPriceException;
+import com.ekabotdev.techsupply.productprice.exception.PriceHasNotBeenSetException;
+import com.ekabotdev.techsupply.stockmovement.exception.InsufficientStockException;
+import com.ekabotdev.techsupply.stockmovement.exception.MovementNotFoundException;
+import com.ekabotdev.techsupply.stockmovement.exception.StockQuantityOverFlowException;
+import com.ekabotdev.techsupply.stockmovement.exception.UnsupportedMovementTypeException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(CategoryAlreadyExistsException.class)
+    public ResponseEntity<ApiError> handleException(CategoryAlreadyExistsException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return  ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ResponseEntity<ApiError> handleCategoryNotFoundException
+            (CategoryNotFoundException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return  ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(apiError);
+    }
+
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<ApiError> handleProductNotFoundException
+            (ProductNotFoundException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(SkuAlreadyExistsException.class)
+    public ResponseEntity<ApiError> handleSkuAlreadyExistsException
+            (SkuAlreadyExistsException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(CategoryIsNotActiveException.class)
+    public ResponseEntity<ApiError> handleCategoryIsNotActiveException
+            (CategoryIsNotActiveException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(InvalidProductPriceException.class)
+    public  ResponseEntity<ApiError> handleInvalidAmountException
+            (InvalidProductPriceException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.BAD_REQUEST.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(PriceHasNotBeenSetException.class)
+    public ResponseEntity<ApiError> handlePriceHasNotBeenSetException
+            (PriceHasNotBeenSetException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(InventoryNotFoundException.class)
+    public ResponseEntity<ApiError> handleInventoryNotFoundException
+            (InventoryNotFoundException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ApiError> handleInsufficientStockException
+            (InsufficientStockException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(UnsupportedMovementTypeException.class)
+    public ResponseEntity<ApiError> handleUnsupportedMovementTypeException
+            (UnsupportedMovementTypeException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.BAD_REQUEST.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(StockQuantityOverFlowException.class)
+    public ResponseEntity<ApiError> handleStockQuantityOverFlowException
+            (StockQuantityOverFlowException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.BAD_REQUEST.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(MovementNotFoundException.class)
+    public ResponseEntity<ApiError> handleMovementNotFoundException
+            (MovementNotFoundException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(apiError);
+    }
+}
