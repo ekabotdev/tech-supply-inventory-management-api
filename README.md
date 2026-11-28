@@ -23,6 +23,15 @@ It uses JWT-based authentication and role-based authorization to control access 
 - **API documentation:** Interactive API documentation using OpenAPI and Swagger UI.
 - **Database migrations:** Version-controlled database schema management using Flyway.
 
+## API Documentation
+
+TechSupply provides interactive API documentation through Swagger UI.
+
+The documentation allows developers to explore available endpoints,
+understand request and response structures, and test API operations.
+
+![TechSupply Swagger UI](docs/images/swagger-ui.png)
+
 ## Technology Stack
 
 | Technology | Purpose |
