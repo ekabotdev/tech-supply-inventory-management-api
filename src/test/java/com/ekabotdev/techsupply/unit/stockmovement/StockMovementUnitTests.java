@@ -1,4 +1,4 @@
-package com.ekabotdev.techsupply.stockmovement;
+package com.ekabotdev.techsupply.unit.stockmovement;
 
 
 import com.ekabotdev.techsupply.inventory.entity.Inventory;

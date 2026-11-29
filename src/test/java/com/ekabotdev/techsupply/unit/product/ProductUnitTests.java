@@ -1,4 +1,4 @@
-package com.ekabotdev.techsupply.product;
+package com.ekabotdev.techsupply.unit.product;
 
 import com.ekabotdev.techsupply.category.entity.Category;
 import com.ekabotdev.techsupply.category.entity.CategoryStatus;

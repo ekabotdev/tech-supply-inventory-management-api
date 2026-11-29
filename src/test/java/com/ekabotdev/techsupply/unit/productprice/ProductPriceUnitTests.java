@@ -1,4 +1,4 @@
-package com.ekabotdev.techsupply.productprice;
+package com.ekabotdev.techsupply.unit.productprice;
 
 import com.ekabotdev.techsupply.product.entity.Product;
 import com.ekabotdev.techsupply.product.exception.ProductNotFoundException;

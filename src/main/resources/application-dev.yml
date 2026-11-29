@@ -1,0 +1,17 @@
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    validate-migration-naming: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:VGhpc0lzQVRlc3RTZWNyZXRGb3JUZWNoU3VwcGx5MTIzNDU2Nzg5MA==}

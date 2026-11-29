@@ -1,4 +1,4 @@
-package com.ekabotdev.techsupply.inventory;
+package com.ekabotdev.techsupply.unit.inventory;
 
 import com.ekabotdev.techsupply.inventory.dto.InventoryResponse;
 import com.ekabotdev.techsupply.inventory.entity.Inventory;

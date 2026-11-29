@@ -1,4 +1,4 @@
-package com.ekabotdev.techsupply.category;
+package com.ekabotdev.techsupply.unit.category;
 
 
 import com.ekabotdev.techsupply.category.dto.CategoryResponse;
