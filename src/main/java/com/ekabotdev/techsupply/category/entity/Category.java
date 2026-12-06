@@ -3,6 +3,7 @@ package com.ekabotdev.techsupply.category.entity;
 import com.ekabotdev.techsupply.common.BaseEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
@@ -10,6 +11,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @Table(name = "categories")
 @Getter
 @Setter
+@RequiredArgsConstructor
 public class Category  extends BaseEntity {
 
     @Id
