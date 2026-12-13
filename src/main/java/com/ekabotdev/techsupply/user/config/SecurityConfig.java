@@ -51,6 +51,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/actuator/health/**",
                                 "/api/v1/auth/login",
                                 "/error",
                                 "/swagger-ui/**",
