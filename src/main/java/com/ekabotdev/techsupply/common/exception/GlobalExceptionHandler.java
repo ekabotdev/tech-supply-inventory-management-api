@@ -12,6 +12,8 @@ import com.ekabotdev.techsupply.stockmovement.exception.InsufficientStockExcepti
 import com.ekabotdev.techsupply.stockmovement.exception.MovementNotFoundException;
 import com.ekabotdev.techsupply.stockmovement.exception.StockQuantityOverFlowException;
 import com.ekabotdev.techsupply.stockmovement.exception.UnsupportedMovementTypeException;
+import com.ekabotdev.techsupply.user.exception.EmailAlreadyExistsException;
+import com.ekabotdev.techsupply.user.exception.UsernameAlreadyExistsException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -344,6 +346,36 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(UsernameAlreadyExistsException.class)
+    public ResponseEntity<ApiError> handleUsernameAlreadyExists
+            (UsernameAlreadyExistsException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(apiError);
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public  ResponseEntity<ApiError> handleEmailAlreadyExists
+            (EmailAlreadyExistsException exception) {
+
+        ApiError apiError = new ApiError(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(apiError);
     }
 
 
