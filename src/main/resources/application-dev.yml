@@ -14,4 +14,4 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:VGhpc0lzQVRlc3RTZWNyZXRGb3JUZWNoU3VwcGx5MTIzNDU2Nzg5MA==}
+    secret: ${JWT_SECRET}
