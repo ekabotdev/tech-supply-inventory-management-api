@@ -3,6 +3,7 @@ package com.ekabotdev.techsupply.user.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
@@ -18,7 +19,10 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("Tech Supply API")
                         .description("REST API for inventory, product, pricing, and stock movement management.")
-                        .version("1.0"))
+                        .version("1.0")
+                        .contact(new Contact()
+                                .name("ekabotdev")
+                                .url("https://github.com/ekabotdev/techsupply-api")))
                 .addSecurityItem(new SecurityRequirement().addList("Bearer Authentication"))
                 .components(new Components()
                         .addSecuritySchemes(
