@@ -11,6 +11,8 @@ A secured REST API for managing a business's inventory: product catalog, categor
 
 **[Live Swagger UI](https://techsupply-api.onrender.com/swagger-ui/index.html)** | **Base URL:** `https://techsupply-api.onrender.com/api/v1`
 
+![Swagger UI showing the TechSupply API endpoints](docs/images/swagger-ui.png)
+
 ---
 
 ## Table of Contents
@@ -22,11 +24,15 @@ A secured REST API for managing a business's inventory: product catalog, categor
 - [Database Design](#database-design)
 - [Authentication and Authorization](#authentication-and-authorization)
 - [API Endpoints](#api-endpoints)
+- [Pagination and Sorting](#pagination-and-sorting)
+- [Error Responses](#error-responses)
+- [Example: Recording a Stock Movement](#example-recording-a-stock-movement)
 - [Getting Started](#getting-started)
 - [Running Tests](#running-tests)
 - [Docker](#docker)
+- [Deployment](#deployment)
 - [Project Status](#project-status)
-- [Author](#author)
+- [Author and Contact](#author-and-contact)
 
 ---
 
@@ -35,6 +41,8 @@ A secured REST API for managing a business's inventory: product catalog, categor
 The API is deployed on Render. You can explore it in a couple of minutes using a demo account.
 
 > **Note:** The app runs on a free tier, so the first request after a period of inactivity can take 30-60 seconds while the service wakes up.
+>
+> The live database holds **demo data**. Anyone with the demo account can record stock movements, so values may change and the data may be reset at any time.
 
 ### 1. Log in with the demo account
 
@@ -59,7 +67,7 @@ The demo account has the **Employee** role. It can view all data and record stoc
 
 ### Want full access?
 
-Contact me, and I'll create a **Manager** account for you so you can try every business endpoint.
+Email me at [your-email@example.com](mailto:your-email@example.com) or message me on [LinkedIn](https://www.linkedin.com/in/your-profile), and I'll create a **Manager** account for you so you can try every business endpoint.
 
 ### Using curl
 
@@ -88,6 +96,7 @@ curl https://techsupply-api.onrender.com/api/v1/products \
 - **Pagination:** supported on collection endpoints.
 - **Interactive API docs:** OpenAPI specification with Swagger UI.
 - **Versioned database migrations:** schema managed by Flyway.
+- **Containerized and deployed:** multi-stage Docker build, deployed on Render with a database on TiDB Cloud.
 
 ---
 
@@ -107,9 +116,12 @@ curl https://techsupply-api.onrender.com/api/v1/products \
 | Jakarta Validation | Request validation |
 | Lombok | Boilerplate reduction |
 | Springdoc OpenAPI | API documentation |
+| Spring Boot Actuator | Health checks |
 | JUnit 5, Mockito, AssertJ | Testing |
 | Maven | Build and dependency management |
 | Docker | Containerization |
+| Render | Hosting |
+| TiDB Cloud | Managed MySQL-compatible database (production) |
 
 ---
 
@@ -208,10 +220,11 @@ The `CUSTOMER` role is defined in the application but has no access to the inter
 |---|---|
 | `/` | Redirects to Swagger UI |
 | `/health` | Health check |
+| `/actuator/health/**` | Actuator health and liveness probes (used by the hosting platform) |
 | `/swagger-ui/**`, `/v3/api-docs/**` | API documentation |
 | `/api/v1/auth/login` | Login |
 
-Everything else requires a valid JWT.
+Everything else requires a valid JWT. Only the health endpoints are exposed under `/actuator`; other actuator endpoints stay disabled or protected.
 
 ---
 
@@ -272,6 +285,99 @@ All endpoints use the `/api/v1` base path. The full, always-current reference is
 
 ---
 
+## Pagination and Sorting
+
+Collection endpoints are paginated using standard Spring Data parameters.
+
+| Parameter | Description | Example |
+|---|---|---|
+| `page` | Zero-based page index | `page=0` |
+| `size` | Number of items per page | `size=20` |
+| `sort` | Field and direction, repeatable | `sort=name,asc` |
+
+```bash
+curl "https://techsupply-api.onrender.com/api/v1/products?page=0&size=10&sort=name,asc" \
+  -H "Authorization: Bearer <your-jwt-token>"
+```
+
+Paginated responses have this shape:
+
+```json
+{
+  "content": [
+    { "id": 1, "name": "Mechanical Keyboard" }
+  ],
+  "pageable": { "pageNumber": 0, "pageSize": 10 },
+  "totalElements": 42,
+  "totalPages": 5,
+  "first": true,
+  "last": false
+}
+```
+
+---
+
+## Error Responses
+
+Errors are returned as JSON with a consistent structure and the appropriate HTTP status code.
+
+```json
+{
+  "timestamp": "2026-12-16T10:15:30Z",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "quantity must be greater than 0",
+  "path": "/api/v1/stock-movements"
+}
+```
+
+| Status | Meaning |
+|---|---|
+| `400 Bad Request` | Validation failed or the request body is malformed |
+| `401 Unauthorized` | Missing, invalid or expired JWT |
+| `403 Forbidden` | Authenticated, but the role is not allowed to do this |
+| `404 Not Found` | The requested resource does not exist |
+
+---
+
+## Example: Recording a Stock Movement
+
+Every stock movement updates the inventory and writes an audit record with the previous and new quantity and the user who made the change.
+
+**Request**
+
+```bash
+curl -X POST https://techsupply-api.onrender.com/api/v1/stock-movements \
+  -H "Authorization: Bearer <your-jwt-token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "productId": 1,
+    "movementType": "STOCK_OUT",
+    "quantity": 5,
+    "reason": "Customer order #1042"
+  }'
+```
+
+**Response** `201 Created`
+
+```json
+{
+  "id": 42,
+  "productId": 1,
+  "movementType": "STOCK_OUT",
+  "quantity": 5,
+  "previousQuantity": 50,
+  "newQuantity": 45,
+  "reason": "Customer order #1042",
+  "performedBy": "demo@techsupply.dev",
+  "createdAt": "2026-12-16T10:15:30Z"
+}
+```
+
+A movement that would push the stock below zero is rejected, because the database also enforces non-negative quantities.
+
+---
+
 ## Getting Started
 
 ### Prerequisites
@@ -316,6 +422,8 @@ ADMIN_PASSWORD=replace_with_a_strong_password
 
 Use `.env.example` as a reference. Spring Boot does not load `.env` files automatically, so set these in your terminal, operating system or IDE run configuration. Never commit real credentials.
 
+`JWT_SECRET` should be a long random string (at least 32 characters) so the signing key is strong enough.
+
 ### 4. Run the application
 
 ```bash
@@ -355,13 +463,85 @@ The project includes unit tests covering category, product, product pricing, inv
 
 ## Docker
 
-A multi-stage Dockerfile is included. The runtime image uses Java 21 and runs as a non-root user.
+A multi-stage Dockerfile is included. The build stage compiles the app with the Maven Wrapper, and the runtime image uses Java 21 and runs as a non-root user.
+
+### Option 1: Docker Compose (app + MySQL, one command)
+
+```bash
+docker compose up --build
+```
+
+This starts a MySQL 8 container and the API. Flyway creates the schema on first start, and the API is available at `http://localhost:8080`. To set your own secrets, export them first:
+
+```bash
+export JWT_SECRET="a-long-random-string-of-at-least-32-characters"
+export ADMIN_USERNAME=admin
+export ADMIN_EMAIL=admin@example.com
+export ADMIN_PASSWORD="replace_with_a_strong_password"
+docker compose up --build
+```
+
+Stop everything with `docker compose down` (add `-v` to also delete the database volume).
+
+### Option 2: Build and run the image yourself
 
 ```bash
 docker build -t techsupply:latest .
+
+docker run --rm -p 8080:8080 \
+  -e SERVER_PORT=8080 \
+  -e DB_URL="jdbc:mysql://host.docker.internal:3306/techsupplydb" \
+  -e DB_USERNAME=your_database_username \
+  -e DB_PASSWORD=your_database_password \
+  -e JWT_SECRET="a-long-random-string-of-at-least-32-characters" \
+  techsupply:latest
 ```
 
-When running the container, provide the database and JWT environment variables and make sure the MySQL database is reachable from the container.
+Use this when you already have a MySQL database running on your machine. `host.docker.internal` points the container at the host; on Linux, also add `--add-host=host.docker.internal:host-gateway`. The database must be reachable from inside the container.
+
+---
+
+## Deployment
+
+The live API is deployed as follows.
+
+| Component | Service |
+|---|---|
+| Application hosting | [Render](https://render.com) web service, built and run from the project's Dockerfile |
+| Database | [TiDB Cloud](https://www.pingcap.com/tidb-cloud/) (MySQL-compatible), connected over TLS |
+| Continuous deployment | Auto-deploy on every push to the `main` branch |
+| Health check path | `/actuator/health/liveness` |
+
+### How a deploy works
+
+1. A push to `main` triggers Render to build the Docker image.
+2. Render starts the container with the `prod` Spring profile and the environment variables below.
+3. Flyway validates and applies any pending database migrations on startup.
+4. Render calls `/actuator/health/liveness`. Once it returns `200`, the new version goes live and the old one is shut down (zero-downtime deploy).
+
+The health check path must be publicly accessible, so `/actuator/health/**` is permitted in the security configuration and the liveness probe is enabled.
+
+### Environment variables on Render
+
+| Variable | Purpose |
+|---|---|
+| `DB_URL` | JDBC URL of the TiDB Cloud database (`sslMode=VERIFY_IDENTITY`) |
+| `DB_USERNAME` / `DB_PASSWORD` | Database credentials |
+| `JWT_SECRET` | Secret used to sign JWTs |
+| `ADMIN_USERNAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Seed the first admin account on startup |
+
+### Environments
+
+| Environment | Where it runs | Notes |
+|---|---|---|
+| Development | Local machine, `./mvnw spring-boot:run` or Docker Compose | Local MySQL, local secrets |
+| Testing | `./mvnw clean verify` | Unit tests with JUnit 5, Mockito and AssertJ |
+| Production | Render + TiDB Cloud | `prod` profile, secrets stored in Render's environment settings |
+
+### Notes
+
+- Startup takes around 80 seconds on the free tier because of limited CPU, so the first deploy and the first request after idling are slow.
+- Secrets are never committed. They are set in the Render dashboard.
 
 ---
 
@@ -375,13 +555,15 @@ TechSupply is an actively developed backend portfolio project with a public depl
 - Additional security and authorization testing
 - Improved operational monitoring
 - Reporting and inventory analytics
-- Concurrency on stock movements
+- Concurrency control on stock movements (for example, optimistic locking with `@Version` so simultaneous updates to the same stock cannot overwrite each other)
+- CI pipeline running `./mvnw verify` on every push
 
 ---
 
-## Author
+## Author and Contact
 
 **ekabotdev**
 Backend Developer | Java | Spring Boot | MySQL
 
-[GitHub](https://github.com/ekabotdev) | [Project Repository](https://github.com/ekabotdev/tech-supply-inventory-management-api)
+[GitHub](https://github.com/ekabotdev) | [LinkedIn](https://www.linkedin.com/in/ekabotdev) |
+[Email](ekabotdev@gmail.com) | [Project Repository](https://github.com/ekabotdev/tech-supply-inventory-management-api)
