@@ -67,7 +67,7 @@ The demo account has the **Employee** role. It can view all data and record stoc
 
 ### Want full access?
 
-Email me at [your-email@example.com](mailto:your-email@example.com) or message me on [LinkedIn](https://www.linkedin.com/in/your-profile), and I'll create a **Manager** account for you so you can try every business endpoint.
+Email me at [ekabotdev@gmail.com](mailto:your-email@example.com) or message me on [LinkedIn](https://www.linkedin.com/in/ekabotdev), and I'll create a **Manager** account for you so you can try every business endpoint.
 
 ### Using curl
 
