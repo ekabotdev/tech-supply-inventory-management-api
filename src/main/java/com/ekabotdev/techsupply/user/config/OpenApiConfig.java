@@ -21,8 +21,8 @@ public class OpenApiConfig {
                         .description("REST API for inventory, product, pricing, and stock movement management.")
                         .version("1.0")
                         .contact(new Contact()
-                                .name("ekabotdev")
-                                .url("https://github.com/ekabotdev/techsupply-api")))
+                                .name("GitHub")
+                                .url("https://github.com/ekabotdev/tech-supply-inventory-management-api")))
                 .addSecurityItem(new SecurityRequirement().addList("Bearer Authentication"))
                 .components(new Components()
                         .addSecuritySchemes(
