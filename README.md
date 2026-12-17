@@ -67,7 +67,10 @@ The demo account has the **Employee** role. It can view all data and record stoc
 
 ### Want full access?
 
-Email me at [ekabotdev@gmail.com](mailto:your-email@example.com) or message me on [LinkedIn](https://www.linkedin.com/in/ekabotdev), and I'll create a **Manager** account for you so you can try every business endpoint.
+### Want full access?
+
+Email me at [ekabotdev@gmail.com](mailto:ekabotdev@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/ekabotdev), and I'll create a **Manager** account for you so you can try every business endpoint.
+
 
 ### Using curl
 
@@ -282,6 +285,14 @@ All endpoints use the `/api/v1` base path. The full, always-current reference is
 | GET | `/stock-movements` | List stock movement history | Employee |
 | GET | `/stock-movements/{movementId}` | Get a stock movement | Employee |
 | GET | `/products/{productId}/stock-movements` | Movements for a product | Employee |
+
+
+### Dashboard
+
+
+| Method | Endpoint | Description | Minimum role |
+|---|---|---|---|
+| GET | `/api/v1/dashboard/overview` | Overview of analytics  | Employee |
 
 ---
 
