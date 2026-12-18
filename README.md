@@ -15,50 +15,6 @@ A secured REST API for managing a business's inventory: product catalog, categor
 
 ---
 
-## API Testing with Postman
-
-You can explore and test the TechSupply REST API using the public Postman collection.
-
-[**Open TechSupply  API Collection**](https://www.postman.com/ekabotdev-3407354/workspace/tech-supply-public-api-portfolio/collection/53945396-b243a0d5-cb77-4dc3-9f39-cbfb874b5679?action=share&source=copy-link&creator=53945396)
-
-### Getting Started
-
-1. Open the public Postman collection using the link above.
-2. Fork or import the collection into your Postman workspace.
-3. Create an environment named `Tech Supply - Public Testing`.
-4. Configure the following environment variables:
-
-| Variable      | Value                                 |
-| ------------- | ------------------------------------- |
-| `baseUrl`     | `https://techsupply-api.onrender.com` |
-| `apiVersion`  | `/api/v1`                             |
-| `accessToken` | Leave empty                           |
-
-5. Select the `Tech Supply - Public Testing` environment.
-6. Open the **Authentication** folder and send the `Login User` request using the public demo credentials documented in the Demo Account section.
-7. The login script automatically saves the JWT access token to the active environment.
-8. You can now execute the protected API requests.
-
-### Available API Operations
-
-The collection is organized into the following areas:
-
-- **Authentication:** User login.
-- **Users:** User-related operations.
-- **Product Catalog:** Categories, products, and product pricing.
-- **Inventory:** Inventory records and stock levels.
-- **Stock Movements:** Record and retrieve stock movements.
-- **Dashboard:** Inventory overview.
-- **Error Scenarios:** Explore API error responses and access restrictions.
-
-### Important Notes
-
-- The API is hosted on Render. After inactivity, the first request may take approximately 30–60 seconds while the service wakes up.
-- The demo account has EMPLOYEE permissions. Demo account can only access read-only endpoints and can also record stockmovements.
-- The live database contains demo data. Recording stock movements changes shared data, which may also be reset.
-- Never share private credentials, JWT access tokens, or production secrets.
-
-
 
 ## Table of Contents
 
@@ -129,6 +85,49 @@ curl https://techsupply-api.onrender.com/api/v1/products \
 ```
 
 ---
+
+## API Testing with Postman
+
+You can explore and test the TechSupply REST API using the public Postman collection.
+
+[**Open TechSupply  API Collection**](https://www.postman.com/ekabotdev-3407354/workspace/tech-supply-public-api-portfolio/collection/53945396-b243a0d5-cb77-4dc3-9f39-cbfb874b5679?action=share&source=copy-link&creator=53945396)
+
+### Getting Started
+
+1. Open the public Postman collection using the link above.
+2. Fork or import the collection into your Postman workspace.
+3. Create an environment named `Tech Supply - Public Testing`.
+4. Configure the following environment variables:
+
+| Variable      | Value                                 |
+| ------------- | ------------------------------------- |
+| `baseUrl`     | `https://techsupply-api.onrender.com` |
+| `apiVersion`  | `/api/v1`                             |
+| `accessToken` | Leave empty                           |
+
+5. Select the `Tech Supply - Public Testing` environment.
+6. Open the **Authentication** folder and send the `Login User` request using the public demo credentials documented in the Demo Account section.
+7. The login script automatically saves the JWT access token to the active environment.
+8. You can now execute the protected API requests.
+
+### Available API Operations
+
+The collection is organized into the following areas:
+
+- **Authentication:** User login.
+- **Users:** User-related operations.
+- **Product Catalog:** Categories, products, and product pricing.
+- **Inventory:** Inventory records and stock levels.
+- **Stock Movements:** Record and retrieve stock movements.
+- **Dashboard:** Inventory overview.
+- **Error Scenarios:** Explore API error responses and access restrictions.
+
+### Important Notes
+
+- The API is hosted on Render. After inactivity, the first request may take approximately 30–60 seconds while the service wakes up.
+- The demo account has EMPLOYEE permissions. Demo account can only access read-only endpoints and can also record stockmovements.
+- The live database contains demo data. Recording stock movements changes shared data, which may also be reset.
+- Never share private credentials, JWT access tokens, or production secrets.
 
 ## Features
 
