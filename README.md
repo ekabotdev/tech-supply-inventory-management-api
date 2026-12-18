@@ -67,8 +67,6 @@ The demo account has the **Employee** role. It can view all data and record stoc
 
 ### Want full access?
 
-### Want full access?
-
 Email me at [ekabotdev@gmail.com](mailto:ekabotdev@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/ekabotdev), and I'll create a **Manager** account for you so you can try every business endpoint.
 
 
