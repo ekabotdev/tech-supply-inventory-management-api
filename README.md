@@ -573,4 +573,4 @@ TechSupply is an actively developed backend portfolio project with a public depl
 Backend Developer | Java | Spring Boot | MySQL
 
 [GitHub](https://github.com/ekabotdev) | [LinkedIn](https://www.linkedin.com/in/ekabotdev) |
-[Email](mailto:ekabotdev@gmail.com) | [Project Repository](https://github.com/ekabotdev/tech-supply-inventory-management-api)
+[Email](mailto:ekabotdev@gmail.com)
