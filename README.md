@@ -332,11 +332,9 @@ Errors are returned as JSON with a consistent structure and the appropriate HTTP
 
 ```json
 {
-  "timestamp": "2026-12-16T10:15:30Z",
   "status": 400,
-  "error": "Bad Request",
   "message": "quantity must be greater than 0",
-  "path": "/api/v1/stock-movements"
+  "timestamp": "2026-12-16T10:15:30Z",
 }
 ```
 
