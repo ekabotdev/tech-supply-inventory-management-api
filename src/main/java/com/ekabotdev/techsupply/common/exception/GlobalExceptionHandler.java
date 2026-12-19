@@ -1,6 +1,7 @@
 package com.ekabotdev.techsupply.common.exception;
 
 
+import com.ekabotdev.techsupply.ai.exception.AiServiceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatusCode;
@@ -433,5 +434,22 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(apiError);
     }
 
+
+    @ExceptionHandler(AiServiceException.class)
+    public ResponseEntity<ApiError> handleAiServiceException(
+            AiServiceException exception
+    ) {
+        log.error("AI service failure: {}", exception.getMessage(), exception);
+
+        ApiError apiError = new ApiError(
+                HttpStatus.SERVICE_UNAVAILABLE.value(),
+                "AI product suggestions are temporarily unavailable.",
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(apiError);
+    }
 
 }
